@@ -37,6 +37,7 @@ public class GameStats {
         JSONObject metadata = match.getJSONObject("metadata");
         g.matchId = metadata.getString("match_id");
         g.map = metadata.getJSONObject("map").getString("name");
+        g.mapId = metadata.getJSONObject("map").getString("id");
         g.date = metadata.getString("started_at");
 
         // Mon bloc dans "players"
@@ -45,6 +46,8 @@ public class GameStats {
             throw new JSONException("Joueur introuvable dans la game " + g.matchId);
         }
         g.agent = moi.getJSONObject("agent").getString("name");
+        g.agentId = moi.getJSONObject("agent").getString("id");
+        g.carteId = moi.getJSONObject("customization").optString("card", "");
         g.niveauCompte = moi.getInt("account_level");
 
         JSONObject stats = moi.getJSONObject("stats");
@@ -95,6 +98,8 @@ public class GameStats {
     public double acs() {
         return rounds == 0 ? 0 : (double) score / rounds;
     }
+
+    public String mapId, agentId, carteId;
 
     public double hsPourcent() {
         int total = headshots + bodyshots + legshots;

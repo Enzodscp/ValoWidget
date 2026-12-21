@@ -1,9 +1,17 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.ValoWidget" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <style name="Base.Theme.ValoWidget" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/valo_rouge</item>
+        <item name="colorOnPrimary">@color/valo_texte</item>
+        <item name="android:windowBackground">@color/valo_fond</item>
+        <item name="colorSurface">@color/valo_fond</item>
+        <item name="colorSurfaceContainer">@color/valo_carte</item>
+        <item name="colorOnSurface">@color/valo_texte</item>
+        <item name="colorOnSurfaceVariant">@color/valo_gris</item>
+        <item name="colorSecondaryContainer">#33FF4655</item>
+        <item name="colorOnSecondaryContainer">@color/valo_rouge</item>
     </style>
 
     <style name="Theme.ValoWidget" parent="Base.Theme.ValoWidget" />
+
 </resources>

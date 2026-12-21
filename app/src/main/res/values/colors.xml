@@ -2,4 +2,12 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="valo_fond">#0F141A</color>
+    <color name="valo_carte">#1A222B</color>
+    <color name="valo_rouge">#FF4655</color>
+    <color name="valo_turquoise">#16E5B4</color>
+    <color name="valo_vert">#5EE790</color>
+    <color name="valo_defaite">#E4485D</color>
+    <color name="valo_gris">#878C91</color>
+    <color name="valo_texte">#ECE8E1</color>
 </resources>
