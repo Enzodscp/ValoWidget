@@ -19,6 +19,7 @@ public class GameStats {
     // Délai max pour qu'une mort compte comme "tradée" dans le KAST
     private static final long FENETRE_TRADE_MS = 5000;
 
+    public double tierMoyenAdversaires;
     public String matchId, map, agent, date;
     public int niveauCompte;
     public boolean victoire;
@@ -59,6 +60,19 @@ public class GameStats {
 
         // Victoire et score des rounds, via mon équipe dans "teams"
         String monEquipe = moi.getString("team_id");
+        // Rang moyen de l'équipe adverse (pour estimer le MMR caché)
+        JSONArray joueurs = match.getJSONArray("players");
+        double sommeTiers = 0;
+        int nbAdversaires = 0;
+        for (int i = 0; i < joueurs.length(); i++) {
+            JSONObject j = joueurs.getJSONObject(i);
+            int tier = j.getJSONObject("tier").getInt("id");
+            if (!j.getString("team_id").equals(monEquipe) && tier >= 3) {
+                sommeTiers += tier;
+                nbAdversaires++;
+            }
+        }
+        g.tierMoyenAdversaires = nbAdversaires == 0 ? 0 : sommeTiers / nbAdversaires;
         JSONArray teams = match.getJSONArray("teams");
         for (int i = 0; i < teams.length(); i++) {
             JSONObject team = teams.getJSONObject(i);

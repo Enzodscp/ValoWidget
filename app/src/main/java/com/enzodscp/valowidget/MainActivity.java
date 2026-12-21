@@ -12,6 +12,8 @@ import androidx.core.view.WindowInsetsCompat;
 
 import org.json.JSONObject;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
@@ -73,26 +75,42 @@ public class MainActivity extends AppCompatActivity {
     }
     private void chargerTout() {
         try {
-            // 1. Rang + puuid
+            // 1. Rang, pseudo et puuid
             JSONObject mmr = new JSONObject(appelerApi(BASE + "/v3/mmr/" + JOUEUR)).getJSONObject("data");
-            String puuid = mmr.getJSONObject("account").getString("puuid");
+            JSONObject compte = mmr.getJSONObject("account");
+            String puuid = compte.getString("puuid");
             JSONObject current = mmr.getJSONObject("current");
             int dernier = current.getInt("last_change");
-
-            StringBuilder texte = new StringBuilder();
-            texte.append(current.getJSONObject("tier").getString("name"))
-                    .append(" - ").append(current.getInt("rr")).append(" RR (")
-                    .append(dernier >= 0 ? "+" : "").append(dernier).append(")");
 
             // 2. Les 10 dernières games classées
             JSONArray matchs = new JSONObject(
                     appelerApi(BASE + "/v4/matches/" + JOUEUR + "?mode=competitive&size=10"))
                     .getJSONArray("data");
-
+            List<GameStats> games = new ArrayList<>();
             for (int i = 0; i < matchs.length(); i++) {
-                GameStats g = GameStats.depuisJson(matchs.getJSONObject(i), puuid);
+                games.add(GameStats.depuisJson(matchs.getJSONObject(i), puuid));
+            }
+
+            // 3. Historique de RR, pour l'estimation du MMR
+            JSONArray historique = new JSONObject(appelerApi(BASE + "/v2/mmr-history/" + JOUEUR))
+                    .getJSONObject("data")
+                    .getJSONArray("history");
+
+            StatsCalculateur calc = new StatsCalculateur(games);
+
+            StringBuilder texte = new StringBuilder();
+            texte.append(compte.getString("name")).append("#").append(compte.getString("tag"));
+            if (!games.isEmpty()) {
+                texte.append(" - niveau ").append(games.get(0).niveauCompte);
+            }
+            texte.append("\n").append(current.getJSONObject("tier").getString("name"))
+                    .append(" - ").append(current.getInt("rr")).append(" RR (")
+                    .append(dernier >= 0 ? "+" : "").append(dernier).append(")");
+            texte.append("\n\n").append(calc.estimationMmr(historique));
+            texte.append("\n\n").append(calc.resume());
+            texte.append("\n\n--- Détail des games ---");
+            for (GameStats g : games) {
                 texte.append("\n\n").append(g.resume());
-                Log.d("API", g.resume().replace("\n", " | ") + " | armes : " + g.killsParArme);
             }
 
             afficher(texte.toString());
