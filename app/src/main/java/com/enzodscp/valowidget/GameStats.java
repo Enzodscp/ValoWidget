@@ -8,7 +8,12 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
 
+import androidx.annotation.NonNull;
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
 // Les stats d'UNE game, pour un joueur donné
+@Entity(tableName = "games")
 public class GameStats {
 
     // Capacités de Chamber : l'API ne leur donne pas de nom, seulement un id.
@@ -20,7 +25,10 @@ public class GameStats {
     private static final long FENETRE_TRADE_MS = 5000;
 
     public double tierMoyenAdversaires;
-    public String matchId, map, agent, date;
+    @PrimaryKey
+    @NonNull
+    public String matchId = "";
+    public String map, agent, date;
     public int niveauCompte;
     public boolean victoire;
     public int rounds, roundsGagnes, roundsPerdus;
@@ -28,7 +36,7 @@ public class GameStats {
     public int headshots, bodyshots, legshots;
     public int degatsInfliges, degatsRecus;
     public int roundsKast;
-    public final Map<String, Integer> killsParArme = new HashMap<>();
+    public Map<String, Integer> killsParArme = new HashMap<>();
 
     // Construit un GameStats à partir d'un match du JSON
     public static GameStats depuisJson(JSONObject match, String monPuuid) throws JSONException {

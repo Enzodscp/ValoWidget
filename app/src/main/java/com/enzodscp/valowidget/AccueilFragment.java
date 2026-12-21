@@ -56,10 +56,19 @@ public class AccueilFragment extends Fragment {
             int rr = current.getInt("rr");
             int variation = current.getInt("last_change");
 
-            List<GameStats> games = new ArrayList<>();
+            // 1. On transforme les games reçues de l'API
+            List<GameStats> nouvelles = new ArrayList<>();
             for (int i = 0; i < matchs.length(); i++) {
-                games.add(GameStats.depuisJson(matchs.getJSONObject(i), puuid));
+                nouvelles.add(GameStats.depuisJson(matchs.getJSONObject(i), puuid));
             }
+
+// 2. On les enregistre (les doublons sont ignorés)
+            GameDao dao = ValoDatabase.get(requireContext()).gameDao();
+            dao.inserer(nouvelles);
+
+// 3. On relit les 10 dernières depuis la base
+            List<GameStats> games = dao.dernieres(10);
+            Log.d("API", "Games en base : " + dao.nombre());
             StatsCalculateur calc = new StatsCalculateur(games);
             String texteMmr = calc.estimationMmr(historique);
 

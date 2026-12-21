@@ -51,5 +51,10 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)
+    //noinspection UseTomlInstead
     implementation("com.github.bumptech.glide:glide:5.0.10")
+    //noinspection UseTomlInstead
+    implementation("androidx.room:room-runtime:2.8.5")
+    //noinspection UseTomlInstead
+    annotationProcessor("androidx.room:room-compiler:2.8.5")
 }
