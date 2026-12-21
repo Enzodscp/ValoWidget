@@ -22,4 +22,7 @@ public interface GameDao {
 
     @Query("SELECT COUNT(*) FROM games")
     int nombre();
+
+    @Query("SELECT COUNT(*) FROM games WHERE matchId = :id")
+    int existe(String id);
 }

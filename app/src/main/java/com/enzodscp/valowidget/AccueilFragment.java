@@ -37,6 +37,7 @@ public class AccueilFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
         executor.execute(() -> charger(view));
+        Synchronisation.lancer(requireContext());
     }
 
     // En arrière-plan : appels à l'API et calculs
