@@ -23,6 +23,8 @@ import java.util.concurrent.Executors;
 import org.json.JSONArray;
 import java.io.File;
 import java.io.FileWriter;
+import androidx.fragment.app.Fragment;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -39,15 +41,36 @@ public class MainActivity extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            // Pas de marge en bas : la barre de navigation la gère elle-même
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, 0);
             return insets;
         });
 
-        textStats = findViewById(R.id.textStats);
-        textStats.setText("Chargement...");
+        BottomNavigationView nav = findViewById(R.id.bottomNav);
+        nav.setOnItemSelectedListener(item -> {
+            int id = item.getItemId();
+            if (id == R.id.nav_games) {
+                afficherFragment(new GamesFragment());
+            } else if (id == R.id.nav_accueil) {
+                afficherFragment(new AccueilFragment());
+            } else if (id == R.id.nav_stats) {
+                afficherFragment(new StatsFragment());
+            }
+            return true;
+        });
 
-        // Les deux appels s'exécutent l'un après l'autre en arrière-plan
-        executor.execute(this::chargerTout);
+        // Au premier lancement, on ouvre l'onglet Accueil
+        if (savedInstanceState == null) {
+            nav.setSelectedItemId(R.id.nav_accueil);
+        }
+    }
+
+    // Remplace l'écran affiché dans la zone centrale
+    private void afficherFragment(Fragment fragment) {
+        getSupportFragmentManager()
+                .beginTransaction()
+                .replace(R.id.fragmentContainer, fragment)
+                .commit();
     }
 
     // Fait une requête GET vers l'API et renvoie la réponse brute
