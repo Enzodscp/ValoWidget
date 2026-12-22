@@ -32,7 +32,7 @@ public class GameAdapter extends RecyclerView.Adapter<GameAdapter.GameViewHolder
 
     // Garde les références vers les éléments d'une ligne
     static class GameViewHolder extends RecyclerView.ViewHolder {
-        final ImageView imgMap, imgAgent;
+        final ImageView imgMap, imgAgent, imgRangGame;
         final View bandeResultat;
         final TextView textMapAgent, textLigneStats, textScore, textDate;
 
@@ -40,6 +40,7 @@ public class GameAdapter extends RecyclerView.Adapter<GameAdapter.GameViewHolder
             super(v);
             imgMap = v.findViewById(R.id.imgMap);
             imgAgent = v.findViewById(R.id.imgAgent);
+            imgRangGame = v.findViewById(R.id.imgRangGame);
             bandeResultat = v.findViewById(R.id.bandeResultat);
             textMapAgent = v.findViewById(R.id.textMapAgent);
             textLigneStats = v.findViewById(R.id.textLigneStats);
@@ -65,6 +66,14 @@ public class GameAdapter extends RecyclerView.Adapter<GameAdapter.GameViewHolder
 
         Glide.with(h.itemView).load(Images.mapSplash(g.mapId)).into(h.imgMap);
         Glide.with(h.itemView).load(Images.agent(g.agentId)).into(h.imgAgent);
+        // Rang au moment de la game (tier < 3 = non classé, en placement)
+        if (g.tier >= 3) {
+            h.imgRangGame.setVisibility(View.VISIBLE);
+            h.imgRangGame.setContentDescription(g.tierNom);
+            Glide.with(h.itemView).load(Images.rang(g.tier)).into(h.imgRangGame);
+        } else {
+            h.imgRangGame.setVisibility(View.INVISIBLE);
+        }
 
         h.bandeResultat.setBackgroundColor(couleur);
         h.textMapAgent.setText(g.map + " · " + g.agent);

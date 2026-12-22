@@ -10,6 +10,8 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.function.ToIntFunction;
+import java.util.LinkedHashMap;
+import java.util.function.Function;
 
 // Les moyennes sur plusieurs games
 public class StatsCalculateur {
@@ -112,7 +114,56 @@ public class StatsCalculateur {
         if (t < 3) return "Non classé";
         return rangs[(t - 3) / 3] + " " + ((t - 3) % 3 + 1);
     }
+// ---------- Stats regroupées (par agent, par rôle, par map...) ----------
 
+    public static class Groupe {
+        public final String nom;
+        public GameStats exemple; // une game du groupe (pour l'image de l'agent, par ex.)
+        public int games, victoires, kills, morts, assists;
+
+        Groupe(String nom) {
+            this.nom = nom;
+        }
+
+        public double winPourcent() {
+            return games == 0 ? 0 : 100.0 * victoires / games;
+        }
+
+        public double kda() {
+            return morts == 0 ? kills + assists : (double) (kills + assists) / morts;
+        }
+    }
+
+    // cle : la fonction qui dit dans quel groupe range une game, ex : g -> g.agent
+    public List<Groupe> parGroupe(Function<GameStats, String> cle) {
+        Map<String, Groupe> groupes = new LinkedHashMap<>();
+        for (GameStats g : games) {
+            String nom = cle.apply(g);
+            Groupe groupe = groupes.get(nom);
+            if (groupe == null) {
+                groupe = new Groupe(nom);
+                groupe.exemple = g;
+                groupes.put(nom, groupe);
+            }
+            groupe.games++;
+            if (g.victoire) groupe.victoires++;
+            groupe.kills += g.kills;
+            groupe.morts += g.morts;
+            groupe.assists += g.assists;
+        }
+        List<Groupe> liste = new ArrayList<>(groupes.values());
+        liste.sort((a, b) -> b.games - a.games); // le plus joué en premier
+        return liste;
+    }
+
+    // HS % de chaque game, de la plus ancienne à la plus récente (pour la courbe)
+    public List<Float> hsParGame() {
+        List<Float> valeurs = new ArrayList<>();
+        for (int i = games.size() - 1; i >= 0; i--) {
+            valeurs.add((float) games.get(i).hsPourcent());
+        }
+        return valeurs;
+    }
     // ---------- Résumé texte ----------
     public String resume() {
         StringBuilder s = new StringBuilder();

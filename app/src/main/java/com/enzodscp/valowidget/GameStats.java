@@ -30,6 +30,9 @@ public class GameStats {
     public String matchId = "";
     public String map, agent, date;
     public int niveauCompte;
+    public int tier;
+    public String tierNom;
+    public String saison;
     public boolean victoire;
     public int rounds, roundsGagnes, roundsPerdus;
     public int score, kills, morts, assists;
@@ -47,6 +50,7 @@ public class GameStats {
         g.map = metadata.getJSONObject("map").getString("name");
         g.mapId = metadata.getJSONObject("map").getString("id");
         g.date = metadata.getString("started_at");
+        g.saison = metadata.getJSONObject("season").optString("short", "");
 
         // Mon bloc dans "players"
         JSONObject moi = trouverJoueur(match.getJSONArray("players"), monPuuid);
@@ -55,6 +59,9 @@ public class GameStats {
         }
         g.agent = moi.getJSONObject("agent").getString("name");
         g.agentId = moi.getJSONObject("agent").getString("id");
+        JSONObject tierJson = moi.getJSONObject("tier");
+        g.tier = tierJson.getInt("id");
+        g.tierNom = tierJson.optString("name", "");
         g.carteId = moi.getJSONObject("customization").optString("card", "");
         g.niveauCompte = moi.getInt("account_level");
 

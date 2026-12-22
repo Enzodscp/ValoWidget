@@ -7,7 +7,7 @@ import androidx.room.Room;
 import androidx.room.RoomDatabase;
 import androidx.room.TypeConverters;
 
-@Database(entities = {GameStats.class}, version = 1, exportSchema = false)
+@Database(entities = {GameStats.class}, version = 3, exportSchema = false)
 @TypeConverters(Convertisseurs.class)
 public abstract class ValoDatabase extends RoomDatabase {
 
@@ -21,9 +21,11 @@ public abstract class ValoDatabase extends RoomDatabase {
             synchronized (ValoDatabase.class) {
                 if (instance == null) {
                     instance = Room.databaseBuilder(
-                            context.getApplicationContext(),
-                            ValoDatabase.class,
-                            "valo.db").build();
+                                    context.getApplicationContext(),
+                                    ValoDatabase.class,
+                                    "valo.db")
+                            .fallbackToDestructiveMigration(true)
+                            .build();
                 }
             }
         }

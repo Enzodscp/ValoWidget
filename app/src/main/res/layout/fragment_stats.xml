@@ -1,13 +1,241 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <TextView
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:text="Stats"
-        android:textSize="24sp" />
+        android:orientation="vertical"
+        android:padding="16dp">
 
-</FrameLayout>
+        <!-- ===== En-tête : nombre de games + choix de l'act ===== -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.1"
+                    android:text="STATISTIQUES"
+                    android:textColor="@color/valo_gris"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/textNbGames"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/valo_texte"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    tools:text="804 games" />
+            </LinearLayout>
+
+            <Spinner
+                android:id="@+id/spinnerSaison"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+
+        <!-- ===== Top agent ===== -->
+        <TextView style="@style/TitreSection" android:text="TOP AGENT" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/CarteValo">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="16dp">
+
+                <ImageView
+                    android:id="@+id/imgTopAgent"
+                    android:layout_width="72dp"
+                    android:layout_height="72dp"
+                    android:contentDescription="Agent le plus joué" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/textTopAgent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/valo_texte"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        tools:text="Chamber" />
+
+                    <TextView
+                        android:id="@+id/textTopAgentStats"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="@color/valo_gris"
+                        android:textSize="13sp"
+                        tools:text="705 games · WR 46,5 % · KDA 1,30" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Rôles ===== -->
+        <TextView style="@style/TitreSection" android:text="RÔLES" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/CarteValo">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <com.github.mikephil.charting.charts.PieChart
+                    android:id="@+id/pieRoles"
+                    android:layout_width="match_parent"
+                    android:layout_height="200dp" />
+
+                <LinearLayout
+                    android:id="@+id/listeRoles"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Précision ===== -->
+        <TextView style="@style/TitreSection" android:text="PRÉCISION" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/CarteValo">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:id="@+id/listePrecision"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="HS % PAR GAME"
+                    android:textColor="@color/valo_gris"
+                    android:textSize="12sp" />
+
+                <com.github.mikephil.charting.charts.LineChart
+                    android:id="@+id/courbeHs"
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Top armes ===== -->
+        <TextView style="@style/TitreSection" android:text="TOP ARMES" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/CarteValo">
+            <LinearLayout
+                android:id="@+id/listeArmes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Distribution des rangs ===== -->
+        <TextView style="@style/TitreSection" android:text="DISTRIBUTION DES RANGS" />
+
+        <com.google.android.material.card.MaterialCardView style="@style/CarteValo">
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/textTopRang"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/valo_texte"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    tools:text="Diamond 1 · Top 19,7 %" />
+
+                <com.github.mikephil.charting.charts.BarChart
+                    android:id="@+id/barresRangs"
+                    android:layout_width="match_parent"
+                    android:layout_height="160dp"
+                    android:layout_marginTop="8dp" />
+
+                <TextView
+                    android:id="@+id/textSourceRangs"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/valo_gris"
+                    android:textSize="11sp"
+                    tools:text="Source : tracker.gg · V26 A6" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- ===== Stats générales ===== -->
+        <TextView style="@style/TitreSection" android:text="STATS GÉNÉRALES" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <include android:id="@+id/tuileKd" layout="@layout/item_tuile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <include android:id="@+id/tuileKda" layout="@layout/item_tuile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <include android:id="@+id/tuileAcs" layout="@layout/item_tuile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <include android:id="@+id/tuileScore" layout="@layout/item_tuile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <include android:id="@+id/tuileKast" layout="@layout/item_tuile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <include android:id="@+id/tuileDelta" layout="@layout/item_tuile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <include android:id="@+id/tuileKRound" layout="@layout/item_tuile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+            <include android:id="@+id/tuileWin" layout="@layout/item_tuile"
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

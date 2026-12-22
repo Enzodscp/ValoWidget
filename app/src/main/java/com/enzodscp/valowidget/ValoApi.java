@@ -8,7 +8,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
-// Tous les appels à l'API d'Henrik
+// Tous les appels réseau de l'appli
 public final class ValoApi {
 
     private static final String BASE = "https://api.henrikdev.xyz/valorant";
@@ -32,9 +32,22 @@ public final class ValoApi {
                 .getJSONArray("history");
     }
 
+    // Appel à l'API d'Henrik (avec la clé)
     private static String appeler(String adresse) throws Exception {
+        return requete(adresse, true);
+    }
+
+    // Appel à une API publique, sans clé (ex : valorant-api.com)
+    public static String telechargerPublic(String adresse) throws Exception {
+        return requete(adresse, false);
+    }
+
+    private static String requete(String adresse, boolean avecCle) throws Exception {
         HttpURLConnection conn = (HttpURLConnection) new URL(adresse).openConnection();
-        conn.setRequestProperty("Authorization", BuildConfig.HENRIK_API_KEY);
+        if (avecCle) {
+            // La clé Henrik ne part que vers l'API d'Henrik
+            conn.setRequestProperty("Authorization", BuildConfig.HENRIK_API_KEY);
+        }
         conn.setConnectTimeout(15000);
         conn.setReadTimeout(30000);
 

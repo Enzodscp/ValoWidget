@@ -25,4 +25,11 @@ public interface GameDao {
 
     @Query("SELECT COUNT(*) FROM games WHERE matchId = :id")
     int existe(String id);
+    // Toutes les games d'une saison (ou toutes les saisons si saison = null)
+    @Query("SELECT * FROM games WHERE (:saison IS NULL OR saison = :saison) ORDER BY date DESC")
+    List<GameStats> parSaison(String saison);
+
+    // La liste des saisons présentes en base, de la plus récente à la plus ancienne
+    @Query("SELECT saison FROM games GROUP BY saison ORDER BY MAX(date) DESC")
+    List<String> saisons();
 }

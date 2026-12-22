@@ -23,7 +23,7 @@ public final class Synchronisation {
     private static final long DELAI_SYNCHRO_MS = 10 * 60 * 1000; // pas plus d'une synchro toutes les 10 min
 
     private static final String PREFS = "valo_prefs";
-    private static final String CLE_IMPORT_FAIT = "import_complet_fait_v3";
+    private static final String CLE_IMPORT_FAIT = "import_complet_fait_v6";
     private static final String CLE_DERNIERE_SYNCHRO = "derniere_synchro";
 
     // Un seul thread pour toute l'appli : deux synchros ne tournent jamais en même temps

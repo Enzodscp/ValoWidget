@@ -13,5 +13,23 @@
     </style>
 
     <style name="Theme.ValoWidget" parent="Base.Theme.ValoWidget" />
+    <!-- Titre de section : "TOP AGENT", "RÔLES"... -->
+    <style name="TitreSection">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">20dp</item>
+        <item name="android:layout_marginBottom">8dp</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textColor">@color/valo_gris</item>
+        <item name="android:textSize">12sp</item>
+    </style>
 
+    <!-- Carte sombre arrondie -->
+    <style name="CarteValo">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="cardBackgroundColor">@color/valo_carte</item>
+        <item name="cardCornerRadius">12dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
 </resources>
