@@ -97,10 +97,21 @@ public class StatsFragment extends Fragment {
     }
 
     // "e11a6" -> "E11 · A6"
+    // "e11a6" -> "V26 : A6" (depuis 2025, les épisodes sont nommés par année : épisode 10 = V25)
     private static String nomSaison(String code) {
-        String c = code.toUpperCase(Locale.ROOT);
-        int a = c.indexOf('A');
-        return a > 0 ? c.substring(0, a) + " · " + c.substring(a) : c;
+        String c = code.toLowerCase(Locale.ROOT);
+        int a = c.indexOf('a');
+        if (!c.startsWith("e") || a < 2) return code.toUpperCase(Locale.ROOT);
+        try {
+            int episode = Integer.parseInt(c.substring(1, a));
+            String acte = c.substring(a + 1);
+            if (episode >= 10) {
+                return "V" + (episode + 15) + " : A" + acte;
+            }
+            return "E" + episode + " : A" + acte;
+        } catch (NumberFormatException e) {
+            return code.toUpperCase(Locale.ROOT);
+        }
     }
 
     // ---------- Chargement en arrière-plan ----------
@@ -232,10 +243,10 @@ public class StatsFragment extends Fragment {
 
     private int couleurRole(String role) {
         switch (role) {
-            case "Duelliste":  return couleur(R.color.valo_rouge);
-            case "Sentinelle": return couleur(R.color.valo_turquoise);
-            case "Initiateur": return couleur(R.color.valo_vert);
-            case "Contrôleur": return couleur(R.color.valo_gris);
+            case "Duelliste":  return couleur(R.color.role_duellist);
+            case "Sentinelle": return couleur(R.color.role_sentinel);
+            case "Initiateur": return couleur(R.color.role_initiateur);
+            case "Contrôleur": return couleur(R.color.role_controleur);
             default:           return couleur(R.color.valo_texte);
         }
     }

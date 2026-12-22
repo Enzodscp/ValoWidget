@@ -10,4 +10,8 @@
     <color name="valo_defaite">#E4485D</color>
     <color name="valo_gris">#878C91</color>
     <color name="valo_texte">#ECE8E1</color>
+    <color name="role_duellist">#900000</color>
+    <color name="role_initiateur">#00DBFF</color>
+    <color name="role_controleur">#673AB7</color>
+    <color name="role_sentinel">#FFC107</color>
 </resources>
