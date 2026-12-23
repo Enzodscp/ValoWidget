@@ -100,4 +100,8 @@ public class ValoWidgetProvider extends AppWidgetProvider {
 
         return vues;
     }
+    @Override
+    public void onEnabled(Context context) {
+        Synchronisation.planifier(context);
+    }
 }

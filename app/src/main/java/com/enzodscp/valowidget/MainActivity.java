@@ -63,6 +63,7 @@ public class MainActivity extends AppCompatActivity {
         if (savedInstanceState == null) {
             nav.setSelectedItemId(R.id.nav_accueil);
         }
+        Synchronisation.planifier(this);
     }
 
     // Remplace l'écran affiché dans la zone centrale

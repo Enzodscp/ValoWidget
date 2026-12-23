@@ -14,6 +14,13 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import androidx.work.Constraints;
+import androidx.work.ExistingPeriodicWorkPolicy;
+import androidx.work.NetworkType;
+import androidx.work.PeriodicWorkRequest;
+import androidx.work.WorkManager;
+
+import java.util.concurrent.TimeUnit;
 
 // Récupère l'historique des games depuis l'API et le stocke dans la base
 public final class Synchronisation {
@@ -63,7 +70,37 @@ public final class Synchronisation {
             }
         });
     }
+    // Version directe, pour le Worker (qui tourne déjà en arrière-plan)
+    public static void executerMaintenant(Context context) throws Exception {
+        if (enCours) return;
+        enCours = true;
+        Context app = context.getApplicationContext();
+        try {
+            SharedPreferences prefs = app.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+            boolean complet = !prefs.getBoolean(CLE_IMPORT_FAIT, false);
+            int ajoutees = synchroniser(app, complet);
+            prefs.edit()
+                    .putBoolean(CLE_IMPORT_FAIT, true)
+                    .putLong(CLE_DERNIERE_SYNCHRO, System.currentTimeMillis())
+                    .apply();
+            Log.d("SYNC", "Synchro auto : " + ajoutees + " nouvelles games");
+        } finally {
+            enCours = false;
+        }
+    }
 
+    // Planifie la synchro automatique (sans effet si elle l'est déjà)
+    public static void planifier(Context context) {
+        Constraints contraintes = new Constraints.Builder()
+                .setRequiredNetworkType(NetworkType.CONNECTED) // seulement avec Internet
+                .build();
+        PeriodicWorkRequest requete = new PeriodicWorkRequest.Builder(
+                SynchroWorker.class, 30, TimeUnit.MINUTES)
+                .setConstraints(contraintes)
+                .build();
+        WorkManager.getInstance(context.getApplicationContext()).enqueueUniquePeriodicWork(
+                "synchro_valo", ExistingPeriodicWorkPolicy.KEEP, requete);
+    }
     private static int synchroniser(Context app, boolean complet) throws Exception {
         GameDao dao = ValoDatabase.get(app).gameDao();
         JSONObject mmr = ValoApi.mmr();
