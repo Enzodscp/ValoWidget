@@ -14,6 +14,9 @@ public final class RangSauvegarde {
     public static final String NOM = "rang_nom";
     public static final String RR = "rang_rr";
     public static final String VARIATION = "rang_variation";
+    public static final String PSEUDO = "rang_pseudo";
+    public static final String MMR_TEXTE = "rang_mmr_texte";
+    public static final String DERNIERE_MAJ = "accueil_derniere_maj";
 
     private RangSauvegarde() {}
 
@@ -23,8 +26,10 @@ public final class RangSauvegarde {
 
     // mmr = l'objet "data" renvoyé par ValoApi.mmr()
     public static void enregistrer(Context context, JSONObject mmr) throws JSONException {
+        JSONObject compte = mmr.getJSONObject("account");
         JSONObject current = mmr.getJSONObject("current");
         prefs(context).edit()
+                .putString(PSEUDO, compte.getString("name") + "#" + compte.getString("tag"))
                 .putInt(TIER, current.getJSONObject("tier").getInt("id"))
                 .putString(NOM, current.getJSONObject("tier").getString("name"))
                 .putInt(RR, current.getInt("rr"))

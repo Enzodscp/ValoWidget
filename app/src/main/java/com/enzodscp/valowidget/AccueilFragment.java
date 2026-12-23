@@ -1,5 +1,7 @@
 package com.enzodscp.valowidget;
 
+import android.content.Context;
+import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.View;
@@ -11,6 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 
 import com.bumptech.glide.Glide;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
@@ -26,72 +29,106 @@ import java.util.concurrent.Executors;
 
 public class AccueilFragment extends Fragment {
 
+    // Pas plus d'une mise à jour réseau automatique toutes les 5 minutes
+    private static final long DELAI_RAFRAICHISSEMENT_MS = 5 * 60 * 1000;
+
     private final ExecutorService executor = Executors.newSingleThreadExecutor();
 
     public AccueilFragment() {
         super(R.layout.fragment_accueil);
     }
 
-    // Appelée quand le layout du fragment est prêt
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        executor.execute(() -> charger(view));
+        Context app = requireContext().getApplicationContext();
+
+        SwipeRefreshLayout swipe = view.findViewById(R.id.swipeAccueil);
+        swipe.setColorSchemeColors(couleur(R.color.valo_rouge));
+        swipe.setProgressBackgroundColorSchemeColor(couleur(R.color.valo_carte));
+        // Tirer vers le bas = forcer une mise à jour
+        swipe.setOnRefreshListener(() -> executor.execute(() -> rafraichir(view, app)));
+
+        // 1. Affichage immédiat avec les données du téléphone
+        executor.execute(() -> afficherDepuisCache(view, app));
+
+        // 2. Mise à jour réseau si la dernière date de plus de 5 minutes
+        long derniereMaj = RangSauvegarde.prefs(app).getLong(RangSauvegarde.DERNIERE_MAJ, 0);
+        if (System.currentTimeMillis() - derniereMaj > DELAI_RAFRAICHISSEMENT_MS) {
+            swipe.setRefreshing(true);
+            executor.execute(() -> rafraichir(view, app));
+        }
+
         Synchronisation.lancer(requireContext());
     }
 
-    // En arrière-plan : appels à l'API et calculs
-    private void charger(View view) {
+    // ---------- Chargement ----------
+
+    // Lit les données stockées sur le téléphone et les affiche (aucun appel réseau)
+    private void afficherDepuisCache(View view, Context app) {
+        SharedPreferences prefs = RangSauvegarde.prefs(app);
+        int tier = prefs.getInt(RangSauvegarde.TIER, 0);
+        if (tier == 0) return; // rien en mémoire : tout premier lancement
+
+        String pseudo = prefs.getString(RangSauvegarde.PSEUDO, "");
+        String rang = prefs.getString(RangSauvegarde.NOM, "");
+        int rr = prefs.getInt(RangSauvegarde.RR, 0);
+        int variation = prefs.getInt(RangSauvegarde.VARIATION, 0);
+        String texteMmr = prefs.getString(RangSauvegarde.MMR_TEXTE, "");
+
+        List<GameStats> games = ValoDatabase.get(app).gameDao().dernieres(10);
+        StatsCalculateur calc = new StatsCalculateur(games);
+
+        surEcran(() -> {
+            afficherCompteEtRang(view, pseudo, games, tier, rang, rr, variation, texteMmr);
+            afficherTuiles(view, calc);
+            if (!games.isEmpty()) {
+                afficherDerniereGame(view, games.get(0));
+            }
+        });
+    }
+
+    // Interroge l'API, met à jour la base et les préférences, puis réaffiche
+    private void rafraichir(View view, Context app) {
         try {
             JSONObject mmr = ValoApi.mmr();
-            RangSauvegarde.enregistrer(requireContext(), mmr);
+            RangSauvegarde.enregistrer(app, mmr);
+            String puuid = mmr.getJSONObject("account").getString("puuid");
+
             JSONArray matchs = ValoApi.matchs(10, 0);
-            JSONArray historique = ValoApi.historique();
-
-            JSONObject compte = mmr.getJSONObject("account");
-            JSONObject current = mmr.getJSONObject("current");
-            String puuid = compte.getString("puuid");
-
-            String pseudo = compte.getString("name") + "#" + compte.getString("tag");
-            int tier = current.getJSONObject("tier").getInt("id");
-            String rang = current.getJSONObject("tier").getString("name");
-            int rr = current.getInt("rr");
-            int variation = current.getInt("last_change");
-
-            // 1. On transforme les games reçues de l'API
             List<GameStats> nouvelles = new ArrayList<>();
             for (int i = 0; i < matchs.length(); i++) {
                 nouvelles.add(GameStats.depuisJson(matchs.getJSONObject(i), puuid));
             }
-
-// 2. On les enregistre (les doublons sont ignorés)
-            GameDao dao = ValoDatabase.get(requireContext()).gameDao();
+            GameDao dao = ValoDatabase.get(app).gameDao();
             dao.inserer(nouvelles);
-            ValoWidgetProvider.mettreAJour(requireContext());
 
-// 3. On relit les 10 dernières depuis la base
-            List<GameStats> games = dao.dernieres(10);
-            Log.d("API", "Games en base : " + dao.nombre());
-            StatsCalculateur calc = new StatsCalculateur(games);
-            String texteMmr = calc.estimationMmr(historique);
+            String texteMmr = new StatsCalculateur(dao.dernieres(10)).estimationMmr(ValoApi.historique());
+            RangSauvegarde.prefs(app).edit()
+                    .putString(RangSauvegarde.MMR_TEXTE, texteMmr)
+                    .putLong(RangSauvegarde.DERNIERE_MAJ, System.currentTimeMillis())
+                    .apply();
 
-            // Retour sur le thread principal pour modifier l'écran
-            if (!isAdded()) return;
-            requireActivity().runOnUiThread(() -> {
-                if (!isAdded()) return;
-                afficherCompteEtRang(view, pseudo, games, tier, rang, rr, variation, texteMmr);
-                afficherTuiles(view, calc);
-                if (!games.isEmpty()) {
-                    afficherDerniereGame(view, games.get(0));
-                }
-            });
+            ValoWidgetProvider.mettreAJour(app);
+            afficherDepuisCache(view, app);
         } catch (Exception e) {
-            Log.e("API", "Erreur accueil", e);
-            if (!isAdded()) return;
-            requireActivity().runOnUiThread(() ->
-                    Toast.makeText(requireContext(), "Erreur : " + e.getMessage(), Toast.LENGTH_LONG).show());
+            Log.e("API", "Rafraîchissement impossible", e);
+            surEcran(() -> Toast.makeText(requireContext(),
+                    "Hors ligne : affichage des dernières données connues", Toast.LENGTH_LONG).show());
+        } finally {
+            surEcran(() -> ((SwipeRefreshLayout) view.findViewById(R.id.swipeAccueil)).setRefreshing(false));
         }
     }
+
+    // Exécute une action sur le thread principal, si le fragment est toujours affiché
+    private void surEcran(Runnable action) {
+        if (!isAdded()) return;
+        requireActivity().runOnUiThread(() -> {
+            if (isAdded()) action.run();
+        });
+    }
+
+    // ---------- Affichage (inchangé) ----------
 
     private void afficherCompteEtRang(View view, String pseudo, List<GameStats> games,
                                       int tier, String rang, int rr, int variation, String texteMmr) {
@@ -138,7 +175,6 @@ public class AccueilFragment extends Fragment {
                 "%d/%d/%d · ACS %.0f · HS %.0f%%", g.kills, g.morts, g.assists, g.acs(), g.hsPourcent()));
     }
 
-    // Remplit une tuile incluse via <include> : on cherche la tuile, puis ses deux textes
     private void remplirTuile(View racine, int idTuile, String label, String valeur) {
         View tuile = racine.findViewById(idTuile);
         ((TextView) tuile.findViewById(R.id.tuileLabel)).setText(label);
