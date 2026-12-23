@@ -8,6 +8,7 @@ import android.util.Log;
 import android.widget.Toast;
 
 import org.json.JSONArray;
+import org.json.JSONObject;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -65,7 +66,9 @@ public final class Synchronisation {
 
     private static int synchroniser(Context app, boolean complet) throws Exception {
         GameDao dao = ValoDatabase.get(app).gameDao();
-        String puuid = ValoApi.mmr().getJSONObject("account").getString("puuid");
+        JSONObject mmr = ValoApi.mmr();
+        RangSauvegarde.enregistrer(app, mmr);
+        String puuid = mmr.getJSONObject("account").getString("puuid");
         int ajoutees = 0;
 
         // Import complet : on reprend à peu près là où la base s'arrête (les doublons sont ignorés)
@@ -119,6 +122,7 @@ public final class Synchronisation {
             // Page incomplète : c'était la dernière
             if (matchs.length() < TAILLE_PAGE) break;
         }
+        ValoWidgetProvider.mettreAJour(app);
         return ajoutees;
     }
 

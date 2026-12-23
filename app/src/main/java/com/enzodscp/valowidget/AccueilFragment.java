@@ -44,6 +44,7 @@ public class AccueilFragment extends Fragment {
     private void charger(View view) {
         try {
             JSONObject mmr = ValoApi.mmr();
+            RangSauvegarde.enregistrer(requireContext(), mmr);
             JSONArray matchs = ValoApi.matchs(10, 0);
             JSONArray historique = ValoApi.historique();
 
@@ -66,6 +67,7 @@ public class AccueilFragment extends Fragment {
 // 2. On les enregistre (les doublons sont ignorés)
             GameDao dao = ValoDatabase.get(requireContext()).gameDao();
             dao.inserer(nouvelles);
+            ValoWidgetProvider.mettreAJour(requireContext());
 
 // 3. On relit les 10 dernières depuis la base
             List<GameStats> games = dao.dernieres(10);

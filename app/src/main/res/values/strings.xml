@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">ValoWidget</string>
+    <string name="widget_description">Ton rang et ta dernière game Valorant</string>
 </resources>
