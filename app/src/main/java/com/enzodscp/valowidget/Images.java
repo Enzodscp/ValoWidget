@@ -24,4 +24,7 @@ public final class Images {
     public static String carteLarge(String cardId) {
         return BASE + "/playercards/" + cardId + "/wideart.png";
     }
+    public static String agentPortrait(String agentId) {
+        return BASE + "/agents/" + agentId + "/fullportrait.png";
+    }
 }

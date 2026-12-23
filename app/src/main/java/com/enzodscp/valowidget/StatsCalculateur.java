@@ -79,7 +79,12 @@ public class StatsCalculateur {
     // ---------- Estimation du MMR caché ----------
     // Compare le gain moyen en victoire à la perte moyenne en défaite,
     // et regarde le rang moyen des adversaires.
-    public String estimationMmr(JSONArray historique) throws JSONException {
+    public static class EstimationMmr {
+        public double gain, perte;  // RR moyens gagnés et perdus
+        public int tierAdverse;     // rang moyen des adversaires
+    }
+
+    public EstimationMmr estimationMmr(JSONArray historique) throws JSONException {
         int gains = 0, nbGains = 0, pertes = 0, nbPertes = 0;
         int n = Math.min(historique.length(), 20);
         for (int i = 0; i < n; i++) {
@@ -89,21 +94,29 @@ public class StatsCalculateur {
             if (variation > 0) { gains += variation; nbGains++; }
             if (variation < 0) { pertes -= variation; nbPertes++; }
         }
-        double gainMoyen = diviser(gains, nbGains);
-        double perteMoyenne = diviser(pertes, nbPertes);
 
-        double tierLobby = 0;
-        for (GameStats g : games) tierLobby += g.tierMoyenAdversaires;
-        tierLobby = diviser(tierLobby, nbGames());
+        double sommeTiers = 0;
+        int nbTiers = 0;
+        for (GameStats g : games) {
+            if (g.tierMoyenAdversaires > 0) {
+                sommeTiers += g.tierMoyenAdversaires;
+                nbTiers++;
+            }
+        }
 
-        String tendance;
-        if (gainMoyen - perteMoyenne >= 4) tendance = "au-dessus de ton rang";
-        else if (perteMoyenne - gainMoyen >= 4) tendance = "en dessous de ton rang";
-        else tendance = "proche de ton rang";
+        EstimationMmr e = new EstimationMmr();
+        e.gain = diviser(gains, nbGains);
+        e.perte = diviser(pertes, nbPertes);
+        e.tierAdverse = (int) Math.round(diviser(sommeTiers, nbTiers));
+        return e;
+    }
 
-        return String.format(Locale.FRANCE,
-                "MMR estimé : %s\nGain moyen +%.0f / perte moyenne -%.0f (%d games)\nAdversaires : %s en moyenne",
-                tendance, gainMoyen, perteMoyenne, nbGains + nbPertes, nomTier(tierLobby));
+    // 1 = au-dessus de ton rang, -1 = en dessous, 0 = équivalent
+    public static int tendanceMmr(double gain, double perte) {
+        if (gain == 0 || perte == 0) return 0; // pas assez de données pour comparer
+        if (gain - perte >= 4) return 1;
+        if (perte - gain >= 4) return -1;
+        return 0;
     }
 
     // Convertit un id de rang (18) en nom (Diamond 1)

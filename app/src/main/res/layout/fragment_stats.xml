@@ -202,9 +202,9 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
             <include android:id="@+id/tuileKd" layout="@layout/item_tuile"
-                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" />
             <include android:id="@+id/tuileKda" layout="@layout/item_tuile"
-                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" />
         </LinearLayout>
 
         <LinearLayout
@@ -212,9 +212,9 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
             <include android:id="@+id/tuileAcs" layout="@layout/item_tuile"
-                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" />
             <include android:id="@+id/tuileScore" layout="@layout/item_tuile"
-                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" />
         </LinearLayout>
 
         <LinearLayout
@@ -222,9 +222,9 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
             <include android:id="@+id/tuileKast" layout="@layout/item_tuile"
-                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" />
             <include android:id="@+id/tuileDelta" layout="@layout/item_tuile"
-                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" />
         </LinearLayout>
 
         <LinearLayout
@@ -232,9 +232,9 @@
             android:layout_height="wrap_content"
             android:orientation="horizontal">
             <include android:id="@+id/tuileKRound" layout="@layout/item_tuile"
-                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" />
             <include android:id="@+id/tuileWin" layout="@layout/item_tuile"
-                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" />
+                android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_margin="4dp" />
         </LinearLayout>
 
     </LinearLayout>

@@ -15,7 +15,9 @@ public final class RangSauvegarde {
     public static final String RR = "rang_rr";
     public static final String VARIATION = "rang_variation";
     public static final String PSEUDO = "rang_pseudo";
-    public static final String MMR_TEXTE = "rang_mmr_texte";
+    public static final String MMR_GAIN = "mmr_gain";
+    public static final String MMR_PERTE = "mmr_perte";
+    public static final String MMR_TIER_ADVERSE = "mmr_tier_adverse";
     public static final String DERNIERE_MAJ = "accueil_derniere_maj";
 
     private RangSauvegarde() {}

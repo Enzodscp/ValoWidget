@@ -32,4 +32,6 @@ public interface GameDao {
     // La liste des saisons présentes en base, de la plus récente à la plus ancienne
     @Query("SELECT saison FROM games GROUP BY saison ORDER BY MAX(date) DESC")
     List<String> saisons();
+    @Query("SELECT agentId FROM games GROUP BY agentId ORDER BY COUNT(*) DESC LIMIT 1")
+    String topAgentId();
 }
