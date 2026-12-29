@@ -10,6 +10,8 @@
         <item name="colorOnSurfaceVariant">@color/valo_gris</item>
         <item name="colorSecondaryContainer">#33FF4655</item>
         <item name="colorOnSecondaryContainer">@color/valo_rouge</item>
+        <item name="android:fontFamily">@font/tungsten_bold</item>
+        <item name="fontFamily">@font/tungsten_bold</item>
     </style>
 
     <style name="Theme.ValoWidget" parent="Base.Theme.ValoWidget" />

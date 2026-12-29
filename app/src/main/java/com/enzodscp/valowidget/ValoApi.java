@@ -4,6 +4,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 import java.io.BufferedReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -63,7 +64,8 @@ public final class ValoApi {
         conn.disconnect();
 
         if (code != 200) {
-            throw new Exception("Erreur " + code + " : " + reponse);
+            // IOException : le Worker saura qu'il faut réessayer plus tard
+            throw new IOException("Erreur " + code + " : " + reponse);
         }
         return reponse.toString();
     }

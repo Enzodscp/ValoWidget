@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Polices DIN Next et Tungsten (payantes) : a placer a la main dans res/font pour compiler
+# (dinnext_regular.otf, dinnext_bold.otf, tungsten_bold.ttf)
+/app/src/main/res/font/*.otf
+/app/src/main/res/font/*.ttf

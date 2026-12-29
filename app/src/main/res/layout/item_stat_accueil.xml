@@ -37,7 +37,7 @@
             android:layout_height="wrap_content"
             android:textColor="@color/valo_texte"
             android:textSize="19sp"
-            android:textStyle="bold"
+            android:fontFamily="@font/tungsten_bold"
             tools:text="1,01" />
     </LinearLayout>
 </LinearLayout>

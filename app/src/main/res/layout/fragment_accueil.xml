@@ -112,7 +112,8 @@
                         android:shadowRadius="6"
                         android:textColor="@color/valo_texte"
                         android:textSize="22sp"
-                        android:textStyle="bold"
+                        android:fontFamily="@font/tungsten_bold"
+                        android:textAllCaps="true"
                         tools:text="Enzodscp#4377" />
 
                     <TextView
@@ -170,7 +171,7 @@
                                 android:layout_height="wrap_content"
                                 android:textColor="@color/valo_texte"
                                 android:textSize="24sp"
-                                android:textStyle="bold"
+                                android:fontFamily="@font/tungsten_bold"
                                 tools:text="Diamond 1" />
                         </LinearLayout>
 
