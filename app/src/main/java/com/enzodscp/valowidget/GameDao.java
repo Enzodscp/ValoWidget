@@ -20,6 +20,10 @@ public interface GameDao {
     @Query("SELECT * FROM games ORDER BY date DESC")
     List<GameStats> toutes();
 
+    // Date de la n-ième game la plus récente (null s'il y en a moins que n)
+    @Query("SELECT date FROM games ORDER BY date DESC LIMIT 1 OFFSET :n - 1")
+    String dateDeLaGame(int n);
+
     @Query("SELECT COUNT(*) FROM games")
     int nombre();
 
