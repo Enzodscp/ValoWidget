@@ -10,9 +10,8 @@
         <item name="colorOnSurfaceVariant">@color/valo_gris</item>
         <item name="colorSecondaryContainer">#33FF4655</item>
         <item name="colorOnSecondaryContainer">@color/valo_rouge</item>
-        <!-- DIN Next partout par défaut ; Tungsten se met au cas par cas sur les gros textes -->
-        <item name="android:fontFamily">@font/dinnext</item>
-        <item name="fontFamily">@font/dinnext</item>
+        <item name="android:fontFamily">@font/tungsten_bold</item>
+        <item name="fontFamily">@font/tungsten_bold</item>
     </style>
 
     <style name="Theme.ValoWidget" parent="Base.Theme.ValoWidget" />
