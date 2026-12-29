@@ -1,4 +1,5 @@
 <resources>
     <string name="app_name">ValoWidget</string>
     <string name="widget_description">Ton rang et ta dernière game Valorant</string>
+    <string name="titre_rang">01 // <font color="#FF4655">RANG ACTUEL</font></string>
 </resources>
